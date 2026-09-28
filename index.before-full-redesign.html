@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Soliman | Web & WordPress Developer</title><meta name="description" content="Omar Soliman is a web developer specialising in WordPress, WooCommerce, custom PHP solutions and multilingual websites."><link rel="canonical" href="https://omarshaf3y.github.io/portfolio/"><meta property="og:title" content="Omar Soliman | Web & WordPress Developer"><meta property="og:description" content="WordPress, WooCommerce and modern web development for ambitious businesses."><meta property="og:type" content="website"><meta property="og:url" content="https://omarshaf3y.github.io/portfolio/">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Cairo:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── CSS VARIABLES ── */
+    :root {
+      --primary: #2563EB;
+      --secondary: #06B6D4;
+      --accent: #22C55E;
+      --dark: #0F172A;
+      --light-bg: #F1F5F9;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --border: rgba(37, 99, 235, .12);
+      --shadow: 0 4px 24px rgba(15, 23, 42, .08);
+      --shadow-lg: 0 16px 48px rgba(15, 23, 42, .14);
+      --radius: 16px;
+      --font-en: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-ar: 'Cairo', sans-serif;
+      --nav-h: 72px;
+    }
+
+    [data-theme="dark"] {
+      --light-bg: #0F172A;
+      --card-bg: #1E293B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, .12);
+      --shadow: 0 4px 24px rgba(0, 0, 0, .3);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, .45);
+      --white: #1E293B;
+    }
+
+    /* ── RESET ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--light-bg);
+      color: var(--text);
+      transition: background .35s, color .35s;
+      overflow-x: hidden;
+    }
+
+    [lang="ar"] body,
+    [dir="rtl"] {
+      font-family: var(--font-ar);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ── UTILITY ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-en);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    [dir="rtl"] .section-title {
+      font-family: var(--font-ar);
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      background: rgba(37, 99, 235, .1);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, .2);
+    }
+
+    .tag.green {
+      background: rgba(34, 197, 94, .1);
+      color: #16a34a;
+      border-color: rgba(34, 197, 94, .2);
+    }
+
+    .tag.cyan {
+      background: rgba(6, 182, 212, .1);
+      color: #0891b2;
+      border-color: rgba(6, 182, 212, .2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: all .25s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, .4);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      height: var(--nav-h);
+      backdrop-filter: blur(20px);
+      background: rgba(241, 245, 249, .85);
+      border-bottom: 1px solid var(--border);
+      transition: background .35s;
+    }
+
+    [data-theme="dark"] nav {
+      background: rgba(15, 23, 42, .85);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.02em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color .2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width .25s;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Lang switcher */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all .2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 25px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      background: var(--light-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 800px 500px at 80% 40%, rgba(37, 99, 235, .08) 0%, transparent 70%),
+        radial-gradient(ellipse 600px 400px at 20% 80%, rgba(6, 182, 212, .06) 0%, transparent 70%);
+    }
+
+    [data-theme="dark"] .hero-bg {
+      background:
+        radial-gradient(ellipse 800px 500px at 80% 40%, rgba(37, 99, 235, .18) 0%, transparent 70%),
+        radial-gradient(ellipse 600px 400px at 20% 80%, rgba(6, 182, 212, .12) 0%, transparent 70%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hero-eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .6;
+        transform: scale(.85)
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    [dir="rtl"] .hero-title {
+      font-family: var(--font-ar);
+    }
+
+    .hero-title .highlight {
+      color: var(--primary);
+    }
+
+    .hero-title .highlight2 {
+      color: var(--secondary);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: var(--font-en);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-num span {
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 400px;
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: var(--font-en);
+    }
+    #hero > div.container > div > div.hero-visual > div > div.hero-card-header > div.avatar > img{
+      border-radius: 10%;
+    }
+
+    .hero-card-info h3 {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .hero-card-info p {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-bar-item {}
+
+    .skill-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      margin-bottom: 6px;
+    }
+
+    .skill-bar-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .skill-bar-pct {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      animation: growBar 1.5s ease-out forwards;
+      transform-origin: left;
+    }
+
+    @keyframes growBar {
+      from {
+        width: 0
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .info-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .info-card h4 {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      font-size: .82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .info-card.span2 {
+      grid-column: 1 / -1;
+    }
+
+    .clients-flags {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flag-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    [data-theme="dark"] .flag-pill {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .skill-chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .skill-chip {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    [data-theme="dark"] .skill-chip {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .skill-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .edu-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .edu-block::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+    }
+
+    [dir="rtl"] .edu-block::before {
+      left: auto;
+      right: 0;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(37, 99, 235, .07);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card[data-category="landing"] {
+      display: none;
+    }
+
+    .project-thumb {
+      height: 200px;
+      background: var(--light-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .project-thumb {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .project-thumb iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(.5);
+      transform-origin: top left;
+      pointer-events: none;
+      border: none;
+    }
+
+    .project-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, .5));
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .project-card:hover .project-thumb-overlay {
+      opacity: 1;
+    }
+
+    .thumb-visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .country-flag {
+      font-size: 1.1rem;
+    }
+
+    .project-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    [dir="rtl"] .project-title {
+      font-family: var(--font-ar);
+    }
+
+    .project-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-size: .85rem;
+      font-weight: 600;
+      transition: gap .2s;
+    }
+
+    .project-link:hover {
+      gap: 9px;
+    }
+
+    /* Landing pages grid */
+    .landing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .landing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .landing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .landing-info {}
+
+    .landing-info h4 {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .landing-info p {
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    .landing-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(37, 99, 235, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .landing-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+
+    .service-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 60px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      background: var(--light-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: transform .2s;
+    }
+
+    [data-theme="dark"] .contact-info-item {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .contact-info-item:hover {
+      transform: translateX(4px);
+    }
+
+    [dir="rtl"] .contact-info-item:hover {
+      transform: translateX(-4px);
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-item-text {}
+
+    .contact-item-text .label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .contact-item-text a,
+    .contact-item-text span {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-item-text a:hover {
+      color: var(--primary);
+    }
+
+    .contact-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all .2s;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card-bg);
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-input,
+    .form-textarea {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--light-bg);
+      color: var(--text);
+      font-size: .95rem;
+      font-family: var(--font-body);
+      transition: border .2s;
+      outline: none;
+      resize: none;
+    }
+
+    [dir="rtl"] .form-input,
+    [dir="rtl"] .form-textarea {
+      font-family: var(--font-ar);
+    }
+
+    [data-theme="dark"] .form-input,
+    [data-theme="dark"] .form-textarea {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-textarea {
+      height: 120px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #94A3B8;
+      padding: 48px 0 32px;
+    }
+
+    [data-theme="dark"] footer {
+      background: #080F1C;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #F1F5F9;
+    }
+
+    .footer-logo span {
+      color: var(--primary);
+    }
+
+    .footer-copy {
+      font-size: .82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .4);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all .3s;
+      pointer-events: none;
+    }
+
+    [dir="rtl"] .back-top {
+      right: auto;
+      left: 28px;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .back-top:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 998;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      flex-direction: column;
+      gap: 16px;
+      backdrop-filter: blur(20px);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav a:last-child {
+      border: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin: 0 auto 32px;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        margin-top: 32px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+        gap: 40px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .section-label::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 24px;
+    }
+
+    /* Dark mode adjustments for project thumbs */
+    [data-theme="dark"] .project-thumb {
+      background: rgba(255, 255, 255, .05);
+    }
+  </style>
+<style id="premium-overrides">:root{--primary:#c95a43;--secondary:#315f57;--accent:#c95a43;--light-bg:#f4f1ea;--text:#17201d;--text-muted:#68736d;--card-bg:#fbfaf7;--border:rgba(23,32,29,.14);--shadow:0 20px 60px rgba(23,32,29,.08);--shadow-lg:0 28px 90px rgba(23,32,29,.14)}[data-theme=dark]{--light-bg:#121716;--card-bg:#1b2420;--text:#edf1eb;--text-muted:#9daaa1;--border:rgba(237,241,235,.16);--shadow:0 20px 60px rgba(0,0,0,.24);--shadow-lg:0 28px 90px rgba(0,0,0,.36)}body{font-family:'DM Sans',sans-serif;background:var(--light-bg);color:var(--text);line-height:1.6}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(#829087 .55px,transparent .55px);background-size:18px 18px}.container{max-width:1240px}.section{padding:128px 0;border-top:1px solid var(--border)}.section-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);letter-spacing:-.07em;line-height:.95}.section-label{color:var(--primary);letter-spacing:.16em;font-size:.7rem}.section-sub{font-size:1.05rem;color:var(--text-muted)}nav{height:76px;background:color-mix(in srgb,var(--light-bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}.logo{font-family:'Syne',sans-serif;font-size:1.3rem;letter-spacing:-.06em}.nav-links{gap:28px}.nav-links a{font-size:.8rem;color:var(--text-muted)}.nav-links a:hover{color:var(--text)}.hero{min-height:100svh;margin-top:0;padding-top:76px;background:var(--light-bg)}.hero-bg{background:radial-gradient(ellipse 700px 500px at 82% 35%,rgba(201,90,67,.14),transparent 70%),radial-gradient(ellipse 500px 400px at 15% 85%,rgba(49,95,87,.12),transparent 70%)}.hero-grid{grid-template-columns:1.16fr .84fr;gap:80px}.hero-title{font-family:'Syne',sans-serif;font-size:clamp(4rem,9vw,9rem);line-height:.86;letter-spacing:-.09em}.hero-title .highlight{color:var(--primary)}.hero-title .highlight2{color:var(--secondary)}.hero-desc{font-size:clamp(1.05rem,2vw,1.3rem);max-width:650px}.hero-eyebrow{background:transparent;border:0;padding:0;color:var(--secondary);letter-spacing:.06em}.hero-card{border-radius:2px;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:var(--card-bg);padding:30px;max-width:390px;animation:none}.hero-card .bar-fill{background:var(--primary)}.skill-bars{display:none}.hero-card{min-height:145px}.hero-card-info p{font-size:1rem;color:var(--text-muted)}.avatar{background:var(--secondary)}.btn{border-radius:999px;padding:14px 24px}.btn-primary{background:var(--text);color:var(--light-bg)}.btn-outline{border-color:var(--text);color:var(--text)}.btn:hover{transform:translateY(-3px)}#projects{background:var(--light-bg)}.projects-header{margin-bottom:54px}.projects-grid{grid-template-columns:repeat(12,1fr);gap:22px}.project-card{grid-column:span 4;border-radius:2px;background:var(--card-bg);border:1px solid var(--border);box-shadow:none;transition:transform .35s,box-shadow .35s}.project-card:nth-child(-n+3){grid-column:span 4}.project-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg)}.project-thumb{height:250px;background:var(--light-bg)}.project-thumb iframe{filter:saturate(.75)}.project-body{padding:26px}.project-title{font-family:'Syne',sans-serif;font-size:1.35rem;letter-spacing:-.04em}.project-desc{font-size:.9rem}.tag{border-radius:999px;background:transparent;border-color:var(--border);color:var(--secondary)}.project-footer{border-top-color:var(--border)}.project-link{color:var(--primary)}.about-grid{gap:80px}.info-card,.edu-block,.service-card,.landing-card{border-radius:2px;box-shadow:none;border-color:var(--border);background:var(--card-bg)}.info-card:hover,.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.skill-chip{border-radius:999px;background:transparent;border-color:var(--border)}.services-grid{gap:1px;background:var(--border)}.service-card{min-height:220px;padding:28px}.service-title{font-family:'Syne',sans-serif;letter-spacing:-.04em}.contact-wrapper{border-radius:2px;background:var(--text);color:var(--light-bg);box-shadow:none}.contact-wrapper h3,.contact-wrapper .label{color:var(--light-bg)}.contact-wrapper p,.contact-item-text a,.contact-item-text span{color:color-mix(in srgb,var(--light-bg) 72%,transparent)}.form-input,.form-textarea{border-color:color-mix(in srgb,var(--light-bg) 25%,transparent);background:transparent;color:var(--light-bg);border-radius:2px}.btn-accent{background:var(--primary);color:#fff}.footer-logo{font-family:'Syne',sans-serif}.reveal{transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}[dir=rtl] .hero-title,[dir=rtl] .section-title,[dir=rtl] .project-title{font-family:'Cairo',sans-serif;letter-spacing:-.03em}.hamburger{border:0;background:transparent}@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:42px}.hero-visual{justify-content:flex-start}.hero-card{max-width:520px}.project-card,.project-card:nth-child(-n+3){grid-column:span 6}.nav-links{gap:16px}}@media(max-width:600px){.container{padding:0 18px}.section{padding:90px 0}.hero{padding-top:92px}.hero-title{font-size:clamp(3.5rem,16vw,6rem)}.projects-grid{grid-template-columns:1fr}.project-card,.project-card:nth-child(-n+3){grid-column:span 1}.project-thumb{height:220px}.projects-header{align-items:flex-start}.filter-tabs{width:100%}.filter-tab{padding:7px 12px;font-size:.76rem}.about-grid{gap:42px}.contact-wrapper{padding:28px 22px}.footer-inner{gap:12px;flex-wrap:wrap}}</style></head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">Omar<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about" data-en="About" data-ar="عني">About</a></li>
+        <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a href="#services" data-en="Services" data-ar="خدماتي">Services</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('ar')">ع</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="toggleMenu()" data-en="About" data-ar="عني">About</a>
+    <a href="#projects" onclick="toggleMenu()" data-en="Projects" data-ar="المشاريع">Projects</a>
+    <a href="#services" onclick="toggleMenu()" data-en="Services" data-ar="خدماتي">Services</a>
+    <a href="#contact" onclick="toggleMenu()" data-en="Contact" data-ar="تواصل">Contact</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <!-- LEFT -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            <span data-en="Available for new projects" data-ar="متاح لمشاريع جديدة">Available for new projects</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-en="Hi, I'm" data-ar="أنا">Hi, I'm</span>
+            <br>Omar <span class="highlight">Soliman</span>
+            <br><span class="highlight2" data-en="WordPress Developer" data-ar="مطور ووردبريس">WordPress
+              Developer</span>
+          </h1>
+          <p class="hero-desc"
+            data-en="3+ years turning ideas into fast, scalable WordPress websites — from E-Commerce stores to custom plugins. Worked with clients in Egypt, UK & Germany."
+            data-ar="أكثر من 3 سنوات في تحويل الأفكار إلى مواقع ووردبريس سريعة وقابلة للتوسع — من متاجر إلكترونية إلى إضافات مخصصة. عملت مع عملاء في مصر والمملكة المتحدة وألمانيا.">
+            3+ years turning ideas into fast, scalable WordPress websites — from E-Commerce stores to custom plugins.
+            Worked with clients in Egypt, UK & Germany.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span data-en="View My Work" data-ar="شوف أعمالي">View My Work</span> →
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <span data-en="Let's Talk" data-ar="تواصل معي">Let's Talk</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">3<span>+</span></div>
+              <div class="stat-label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+            </div>
+            <div>
+              <div class="stat-num">16<span>+</span></div>
+              <div class="stat-label" data-en="Projects Delivered" data-ar="مشاريع منجزة">Projects Delivered</div>
+            </div>
+            <div>
+              <div class="stat-num">3<span></span></div>
+              <div class="stat-label" data-en="Countries Served" data-ar="دول خدمتها">Countries Served</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="avatar">
+                <img src="personal picture.jpeg" alt="Omar Soliman">
+              </div>
+              <div class="hero-card-info">
+                <h3>Omar Soliman</h3>
+                <p>WordPress Developer · Ismailia, EG 🇪🇬</p>
+              </div>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-top"><span class="skill-bar-label">WordPress / WooCommerce</span><span
+                    class="skill-bar-pct">95%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:95%"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top"><span class="skill-bar-label">Elementor / Page Builders</span><span
+                    class="skill-bar-pct">92%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:92%"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top"><span class="skill-bar-label">PHP Custom Plugins</span><span
+                    class="skill-bar-pct">80%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:80%"></div>
+                </div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top"><span class="skill-bar-label">HTML / CSS / JS</span><span
+                    class="skill-bar-pct">88%</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:88%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="badge-row">
+              <span class="tag">🇪🇬 Egypt</span>
+              <span class="tag cyan">🇬🇧 UK</span>
+              <span class="tag green">🇩🇪 Germany</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="section-label" data-en="Who I Am" data-ar="من أنا">Who I Am</div>
+          <h2 class="section-title" data-en="A Developer Who Gets Things Done" data-ar="مطور ينجز الأمور">A Developer
+            Who Gets Things Done</h2>
+          <p class="section-sub"
+            data-en="I'm a WordPress developer based in Ismailia, Egypt with 3 years of hands-on experience. I build everything — from simple landing pages to full e-commerce platforms — clean, fast, and scalable."
+            data-ar="مطور ووردبريس من الإسماعيلية بخبرة 3 سنوات. أبني كل شيء من صفحات هبوط بسيطة إلى منصات تجارة إلكترونية متكاملة بشكل نظيف وسريع وقابل للتوسع.">
+            I'm a WordPress developer based in Ismailia, Egypt with 3 years of hands-on experience. I build everything —
+            from simple landing pages to full e-commerce platforms — clean, fast, and scalable.
+          </p>
+          <div class="skills-list">
+            <div class="section-label" style="margin-top:8px;" data-en="Tech Stack" data-ar="المهارات التقنية">Tech
+              Stack</div>
+            <div class="skill-chip-row">
+              <span class="skill-chip">WordPress</span>
+              <span class="skill-chip">WooCommerce</span>
+              <span class="skill-chip">PHP</span>
+              <span class="skill-chip">Elementor</span>
+            </div>
+            <div class="skill-chip-row">
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">Bootstrap</span>
+            </div>
+            <div class="skill-chip-row">
+              <span class="skill-chip">Git / GitHub</span>
+              <span class="skill-chip">VS Code</span>
+              <span class="skill-chip">Custom Plugins</span>
+            </div>
+            <div class="skill-chip-row">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Dart</span>
+              <span class="skill-chip">C / C++</span>
+            </div>
+          </div>
+          <div class="edu-block reveal">
+            <p class="section-label" data-en="Education" data-ar="التعليم">Education</p>
+            <h4 style="font-weight:700;font-size:1rem;color:var(--text);margin-bottom:4px;"
+              data-en="BSc Computer Science" data-ar="بكالوريوس علوم حاسب">BSc Computer Science</h4>
+            <p style="font-size:.85rem;color:var(--text-muted);">Suez Canal University · 2019 – 2023</p>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-top:4px;"
+              data-en="Grade: Very Good · Graduation Project: Distinct"
+              data-ar="التقدير: جيد جداً · مشروع التخرج: امتياز">Grade: Very Good · Graduation Project: Distinct</p>
+          </div>
+        </div>
+
+        <div class="about-cards reveal">
+          <div class="info-card">
+            <div class="info-card-icon">🛒</div>
+            <h4 data-en="E-Commerce" data-ar="التجارة الإلكترونية">E-Commerce</h4>
+            <p data-en="WooCommerce stores built for scale and conversions."
+              data-ar="متاجر ووكومرس مبنية للتوسع والتحويل.">WooCommerce stores built for scale and conversions.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">🔌</div>
+            <h4 data-en="Custom Plugins" data-ar="إضافات مخصصة">Custom Plugins</h4>
+            <p data-en="PHP plugins tailored to your exact requirements." data-ar="إضافات PHP مصممة لمتطلباتك تماماً.">
+              PHP plugins tailored to your exact requirements.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">🚀</div>
+            <h4 data-en="Landing Pages" data-ar="صفحات الهبوط">Landing Pages</h4>
+            <p data-en="High-converting pages with clear CTAs and fast load."
+              data-ar="صفحات عالية التحويل بسرعة تحميل مرتفعة.">High-converting pages with clear CTAs and fast load.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">⚡</div>
+            <h4 data-en="Speed Optimization" data-ar="تحسين السرعة">Speed Optimization</h4>
+            <p data-en="Core Web Vitals improvements for better SEO & UX."
+              data-ar="تحسين Core Web Vitals لـ SEO وتجربة أفضل.">Core Web Vitals improvements for better SEO & UX.</p>
+          </div>
+          <div class="info-card span2">
+            <div class="info-card-icon">🌍</div>
+            <h4 data-en="International Clients" data-ar="عملاء دوليون">International Clients</h4>
+            <p data-en="Trusted by businesses across three countries:" data-ar="يثق بي عملاء من ثلاث دول:">Trusted by
+              businesses across three countries:</p>
+            <div class="clients-flags">
+              <div class="flag-pill">🇪🇬 Egypt</div>
+              <div class="flag-pill">🇬🇧 United Kingdom</div>
+              <div class="flag-pill">🇩🇪 Germany</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── PROJECTS ── -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="projects-header">
+        <div>
+          <div class="section-label" data-en="Portfolio" data-ar="أعمالي">Portfolio</div>
+          <h2 class="section-title" data-en="Projects I've Built" data-ar="مشاريع بنيتها">Projects I've Built</h2>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterProjects('all')" data-en="All" data-ar="الكل">All</button>
+          <button class="filter-tab" onclick="filterProjects('egypt')" data-en="🇪🇬 Egypt" data-ar="🇪🇬 مصر">🇪🇬
+            Egypt</button>
+          <button class="filter-tab" onclick="filterProjects('uk')" data-en="🇬🇧 UK"
+            data-ar="🇬🇧 المملكة المتحدة">🇬🇧 UK</button>
+          <button class="filter-tab" onclick="filterProjects('germany')" data-en="🇩🇪 Germany"
+            data-ar="🇩🇪 ألمانيا">🇩🇪 Germany</button>
+          <button class="filter-tab" onclick="filterProjects('landing')" data-en="Landing Pages"
+            data-ar="صفحات الهبوط">Landing Pages</button>
+        </div>
+      </div>
+
+      <!-- Websites Grid -->
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- Egypt Projects -->
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <img src="https://www.google.com/s2/favicons?domain=forbags-egy.com&sz=128" alt="ForBags"
+              style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(3);opacity:.15;pointer-events:none;">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(6,182,212,.06));">
+              <span style="font-size:3rem;">👜</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://forbags-egy.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">E-Commerce</span>
+              <span class="country-flag" title="Egypt">🇪🇬</span>
+            </div>
+            <h3 class="project-title">ForBags</h3>
+            <p class="project-desc"
+              data-en="Online store for fashion bags. WooCommerce-powered with custom design and smooth checkout flow."
+              data-ar="متجر أونلاين للحقائب. مبني على ووكومرس بتصميم مخصص وتجربة شراء سلسة.">Online store for fashion
+              bags. WooCommerce-powered with custom design and smooth checkout flow.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WooCommerce</span><span
+                  class="tag cyan">Elementor</span></div>
+              <a href="https://forbags-egy.com/" target="_blank" class="project-link" data-en="Live Site ↗"
+                data-ar="الموقع ↗">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,197,94,.06),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">💊</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://supplements-hub.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">E-Commerce</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Supplements Hub</h3>
+            <p class="project-desc"
+              data-en="Supplements store with product catalog, filtering, and fast WooCommerce checkout."
+              data-ar="متجر مكملات غذائية مع كتالوج منتجات وفلترة وسلة مشتريات سريعة.">Supplements store with product
+              catalog, filtering, and fast WooCommerce checkout.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WooCommerce</span><span
+                  class="tag green">WordPress</span></div>
+              <a href="https://supplements-hub.com/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(244,114,182,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">👗</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://zahramodatr.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Fashion</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Zahra Store</h3>
+            <p class="project-desc"
+              data-en="Fashion e-commerce store with a clean, elegant design focused on clothing and accessories."
+              data-ar="متجر أزياء بتصميم أنيق ونظيف يركز على الملابس والإكسسوارات.">Fashion e-commerce store with a
+              clean, elegant design focused on clothing and accessories.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WooCommerce</span><span
+                  class="tag cyan">Custom Theme</span></div>
+              <a href="https://zahramodatr.com/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">⚡</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://storming-agency.co/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag cyan">Agency</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Storming Agency</h3>
+            <p class="project-desc"
+              data-en="Digital marketing agency website with service showcase, portfolio section, and contact forms."
+              data-ar="موقع وكالة تسويق رقمي مع عرض خدمات وأعمال ونماذج تواصل.">Digital marketing agency website with
+              service showcase, portfolio section, and contact forms.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">Elementor</span></div>
+              <a href="https://storming-agency.co/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(251,191,36,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">🏛️</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://egyptozgroup.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Corporate</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Egypto Z</h3>
+            <p class="project-desc"
+              data-en="Corporate group website with multi-language support (Arabic/English) and professional layout."
+              data-ar="موقع مجموعة شركات مع دعم متعدد اللغات وتصميم احترافي.">Corporate group website with
+              multi-language support (Arabic/English) and professional layout.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag green">Multilingual</span></div>
+              <a href="https://egyptozgroup.com/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">✨</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://alyspire.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Business</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">AlySpire</h3>
+            <p class="project-desc"
+              data-en="Business website with a modern design, service pages and integrated contact solutions."
+              data-ar="موقع أعمال بتصميم عصري وصفحات خدمات وحلول تواصل متكاملة.">Business website with a modern design,
+              service pages and integrated contact solutions.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">Custom CSS</span></div>
+              <a href="https://alyspire.com/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">🔒</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://smartsecurity.is/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Security</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Smart Security</h3>
+            <p class="project-desc"
+              data-en="Security systems company website with product catalog and service request forms."
+              data-ar="موقع شركة أنظمة أمان مع كتالوج منتجات ونماذج طلب خدمة.">Security systems company website with
+              product catalog and service request forms.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag green">Elementor</span></div>
+              <a href="https://smartsecurity.is/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="egypt">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(34,197,94,.06));">
+              <span style="font-size:3rem;">🌿</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://juzoordigital.com/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag cyan">Digital Agency</span>
+              <span class="country-flag">🇪🇬</span>
+            </div>
+            <h3 class="project-title">Juzoor Digital</h3>
+            <p class="project-desc"
+              data-en="Digital agency website with clean layout, case studies and a well-structured services section."
+              data-ar="موقع وكالة رقمية بتصميم نظيف ودراسات حالة وقسم خدمات منظم.">Digital agency website with clean
+              layout, case studies and a well-structured services section.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">Elementor</span></div>
+              <a href="https://juzoordigital.com/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- UK Projects -->
+        <div class="project-card reveal" data-category="uk">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">🍔</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://foodgo.uk/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag green">Food Delivery</span>
+              <span class="country-flag">🇬🇧</span>
+            </div>
+            <h3 class="project-title">FoodGo UK</h3>
+            <p class="project-desc"
+              data-en="Food delivery platform for the UK market with restaurant listings and online ordering."
+              data-ar="منصة توصيل طعام للسوق البريطاني مع قوائم مطاعم وطلب إلكتروني.">Food delivery platform for the UK
+              market with restaurant listings and online ordering.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WooCommerce</span><span
+                  class="tag cyan">Custom Plugin</span></div>
+              <a href="https://foodgo.uk/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="uk">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(251,191,36,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">🏗️</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://r-zbuilding.co.uk/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Construction</span>
+              <span class="country-flag">🇬🇧</span>
+            </div>
+            <h3 class="project-title">R & Z Building</h3>
+            <p class="project-desc"
+              data-en="Construction company website with project showcase, service pages and lead generation forms."
+              data-ar="موقع شركة مقاولات مع عرض مشاريع وصفحات خدمات ونماذج توليد عملاء.">Construction company website
+              with project showcase, service pages and lead generation forms.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag green">Elementor</span></div>
+              <a href="https://r-zbuilding.co.uk/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="uk">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(37,99,235,.06));">
+              <span style="font-size:3rem;">🛁</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://bathroombuildersuk.co.uk/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag cyan">Home Services</span>
+              <span class="country-flag">🇬🇧</span>
+            </div>
+            <h3 class="project-title">Bathroom Builder UK</h3>
+            <p class="project-desc"
+              data-en="Bathroom renovation company website with before/after gallery and quote request system."
+              data-ar="موقع شركة تجديد حمامات مع معرض صور ونظام طلب عروض أسعار.">Bathroom renovation company website
+              with before/after gallery and quote request system.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">Custom CSS</span></div>
+              <a href="https://bathroombuildersuk.co.uk/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="uk">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(6,182,212,.06));">
+              <span style="font-size:3rem;">🚿</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://bathroomic.co.uk/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Home Services</span>
+              <span class="country-flag">🇬🇧</span>
+            </div>
+            <h3 class="project-title">Bathroomic</h3>
+            <p class="project-desc"
+              data-en="Premium bathroom design and installation service with elegant product showcase."
+              data-ar="خدمة تصميم وتركيب حمامات فاخرة مع عرض منتجات أنيق.">Premium bathroom design and installation
+              service with elegant product showcase.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag green">WooCommerce</span></div>
+              <a href="https://bathroomic.co.uk/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Germany Projects -->
+        <div class="project-card reveal" data-category="germany">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(251,191,36,.08),rgba(239,68,68,.06));">
+              <span style="font-size:3rem;">🚚</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://amiraumzuge.de/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Moving Services</span>
+              <span class="country-flag">🇩🇪</span>
+            </div>
+            <h3 class="project-title">Amira Umzug</h3>
+            <p class="project-desc"
+              data-en="Moving company website in German with service listing, pricing table and booking form."
+              data-ar="موقع شركة نقل عفش بالألمانية مع قائمة خدمات وجدول أسعار ونموذج حجز.">Moving company website in
+              German with service listing, pricing table and booking form.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">German</span></div>
+              <a href="https://amiraumzuge.de/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal" data-category="germany">
+          <div class="project-thumb">
+            <div
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(6,182,212,.06));">
+              <span style="font-size:3rem;">🏢</span>
+            </div>
+            <div class="project-thumb-overlay">
+              <a href="https://alaliwi-facility.de/" target="_blank" class="thumb-visit">Visit ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag green">Facility Management</span>
+              <span class="country-flag">🇩🇪</span>
+            </div>
+            <h3 class="project-title">Alaliwi Facility</h3>
+            <p class="project-desc"
+              data-en="Facility management company in Germany with bilingual content and professional corporate design."
+              data-ar="شركة إدارة施设 في ألمانيا بمحتوى ثنائي اللغة وتصميم مؤسسي احترافي.">Facility management company in
+              Germany with bilingual content and professional corporate design.</p>
+            <div class="project-footer">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag">WordPress</span><span
+                  class="tag cyan">Bilingual</span></div>
+              <a href="https://alaliwi-facility.de/" target="_blank" class="project-link">Live Site ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Landing Pages -->
+      <div id="landingSection" style="display:none;margin-top:8px;">
+        <div class="section-label" style="margin-bottom:16px;" data-en="Landing Pages" data-ar="صفحات الهبوط">Landing
+          Pages</div>
+        <div class="landing-grid">
+          <a href="https://eightytwenty.online/funnel-tripwire-spa-checkout-elementor/" target="_blank"
+            class="landing-card reveal">
+            <div class="landing-info">
+              <h4 data-en="EightyTwenty Funnel" data-ar="فانل إيتي تونتي">EightyTwenty Funnel</h4>
+              <p data-en="Tripwire spa checkout funnel" data-ar="فانل سبا بثمن رمزي">Tripwire spa checkout funnel</p>
+            </div>
+            <div class="landing-link">↗</div>
+          </a>
+          <a href="https://developyourself.store/english-master-course/" target="_blank" class="landing-card reveal">
+            <div class="landing-info">
+              <h4 data-en="English Master Course" data-ar="كورس إتقان الإنجليزية">English Master Course</h4>
+              <p data-en="Course sales landing page" data-ar="صفحة مبيعات كورس">Course sales landing page</p>
+            </div>
+            <div class="landing-link">↗</div>
+          </a>
+          <a href="https://developyourself.store/sales-landing/" target="_blank" class="landing-card reveal">
+            <div class="landing-info">
+              <h4 data-en="DevelopYourself Sales" data-ar="صفحة مبيعات">DevelopYourself Sales</h4>
+              <p data-en="High-converting sales page" data-ar="صفحة مبيعات عالية التحويل">High-converting sales page</p>
+            </div>
+            <div class="landing-link">↗</div>
+          </a>
+          <a href="https://abdouramadan.com/top-10-e-commerce-marketers-2/" target="_blank" class="landing-card reveal">
+            <div class="landing-info">
+              <h4 data-en="Top 10 E-Commerce" data-ar="أفضل 10 بائعين">Top 10 E-Commerce</h4>
+              <p data-en="List-based landing page" data-ar="صفحة هبوط قائمة">List-based landing page</p>
+            </div>
+            <div class="landing-link">↗</div>
+          </a>
+          <a href="https://abdouramadan.com/webinar-landing-page/" target="_blank" class="landing-card reveal">
+            <div class="landing-info">
+              <h4 data-en="Webinar Landing Page" data-ar="صفحة ويبينار">Webinar Landing Page</h4>
+              <p data-en="Registration & webinar funnel" data-ar="فانل تسجيل ويبينار">Registration & webinar funnel</p>
+            </div>
+            <div class="landing-link">↗</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SERVICES ── -->
+  <section class="section" id="services" style="background: var(--light-bg);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px;" class="reveal">
+        <div class="section-label" style="justify-content:center;" data-en="What I Do" data-ar="ماذا أقدم">What I Do
+        </div>
+        <h2 class="section-title" data-en="Services I Offer" data-ar="خدماتي">Services I Offer</h2>
+        <p class="section-sub" style="margin:0 auto;"
+          data-en="From a simple landing page to a full e-commerce platform — I cover it all."
+          data-ar="من صفحة هبوط بسيطة إلى منصة تجارة إلكترونية متكاملة — أغطي كل شيء.">From a simple landing page to a
+          full e-commerce platform — I cover it all.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🛍️</div>
+          <h3 class="service-title" data-en="E-Commerce Development" data-ar="تطوير المتاجر الإلكترونية">E-Commerce
+            Development</h3>
+          <p class="service-desc"
+            data-en="Full WooCommerce stores with payment gateway integration, inventory management, and seamless checkout experience."
+            data-ar="متاجر ووكومرس متكاملة مع بوابات دفع وإدارة مخزون وتجربة شراء سلسة.">Full WooCommerce stores with
+            payment gateway integration, inventory management, and seamless checkout experience.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🎨</div>
+          <h3 class="service-title" data-en="Custom WordPress Themes" data-ar="قوالب ووردبريس مخصصة">Custom WordPress
+            Themes</h3>
+          <p class="service-desc"
+            data-en="Pixel-perfect custom themes built from scratch or customized from existing ones to match your brand perfectly."
+            data-ar="قوالب مخصصة مبنية من الصفر أو معدّلة من قوالب موجودة لتتناسب مع هويتك.">Pixel-perfect custom themes
+            built from scratch or customized from existing ones to match your brand perfectly.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔌</div>
+          <h3 class="service-title" data-en="Custom Plugin Development" data-ar="تطوير إضافات مخصصة">Custom Plugin
+            Development</h3>
+          <p class="service-desc"
+            data-en="PHP-powered WordPress plugins built specifically for your business needs — no bloated off-the-shelf solutions."
+            data-ar="إضافات ووردبريس مبنية بـ PHP لاحتياجاتك تحديداً — بدون حلول جاهزة مثقلة.">PHP-powered WordPress
+            plugins built specifically for your business needs — no bloated off-the-shelf solutions.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📄</div>
+          <h3 class="service-title" data-en="Landing Page Design" data-ar="تصميم صفحات الهبوط">Landing Page Design</h3>
+          <p class="service-desc"
+            data-en="High-converting landing pages with clear CTAs, fast loading, and A/B testing-ready structure."
+            data-ar="صفحات هبوط عالية التحويل بـ CTA واضحة وتحميل سريع وبنية جاهزة للاختبار.">High-converting landing
+            pages with clear CTAs, fast loading, and A/B testing-ready structure.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">⚡</div>
+          <h3 class="service-title" data-en="Speed Optimization" data-ar="تحسين سرعة الموقع">Speed Optimization</h3>
+          <p class="service-desc"
+            data-en="Core Web Vitals audit and optimization — faster sites rank better and convert more visitors into customers."
+            data-ar="تحسين Core Web Vitals — المواقع الأسرع تحتل مراتب أفضل وتحول زوارًا أكثر.">Core Web Vitals audit
+            and optimization — faster sites rank better and convert more visitors into customers.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🌍</div>
+          <h3 class="service-title" data-en="Multilingual Websites" data-ar="مواقع متعددة اللغات">Multilingual Websites
+          </h3>
+          <p class="service-desc"
+            data-en="RTL/LTR compatible sites in Arabic, English, or German — built with proper localization from day one."
+            data-ar="مواقع متوافقة مع RTL/LTR بالعربي والإنجليزي أو الألماني بتوطين صحيح من البداية.">RTL/LTR compatible
+            sites in Arabic, English, or German — built with proper localization from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px;" class="reveal">
+        <div class="section-label" style="justify-content:center;" data-en="Get In Touch" data-ar="تواصل معي">Get In
+          Touch</div>
+        <h2 class="section-title" data-en="Let's Work Together" data-ar="لنعمل معاً">Let's Work Together</h2>
+        <p class="section-sub" style="margin:0 auto;"
+          data-en="Have a project in mind? Let's talk. I'm available for freelance work and full-time opportunities."
+          data-ar="لديك مشروع؟ هيا نتحدث. متاح للعمل الحر والفرص المتفرغة.">Have a project in mind? Let's talk. I'm
+          available for freelance work and full-time opportunities.</p>
+      </div>
+      <div class="contact-wrapper reveal">
+        <!-- Info -->
+        <div>
+          <h3 style="font-weight:700;font-size:1.3rem;color:var(--text);margin-bottom:8px;" data-en="Contact Info"
+            data-ar="معلومات التواصل">Contact Info</h3>
+          <p style="font-size:.9rem;color:var(--text-muted);" data-en="Reach out via any of the channels below."
+            data-ar="تواصل عبر أي من القنوات أدناه.">Reach out via any of the channels below.</p>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-icon">📧</div>
+              <div class="contact-item-text">
+                <div class="label" data-en="Email" data-ar="البريد">Email</div>
+                <a href="mailto:omarshaf3y99@gmail.com">omarshaf3y99@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">📱</div>
+              <div class="contact-item-text">
+                <div class="label" data-en="Phone / WhatsApp" data-ar="هاتف / واتساب">Phone / WhatsApp</div>
+                <a href="https://wa.me/201210810661">+(20) 121 081 0661</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-item-text">
+                <div class="label" data-en="Location" data-ar="الموقع">Location</div>
+                <span data-en="Ismailia, Egypt 🇪🇬" data-ar="الإسماعيلية، مصر 🇪🇬">Ismailia, Egypt 🇪🇬</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-social">
+            <a href="https://www.linkedin.com/in/omar-soliman99/" target="_blank" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/omarshaf3y" target="_blank" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <!-- Form -->
+        <div>
+          <h3 style="font-weight:700;font-size:1.3rem;color:var(--text);margin-bottom:24px;" data-en="Send a Message"
+            data-ar="أرسل رسالة">Send a Message</h3>
+          <div class="contact-form">
+            <div class="form-group">
+              <label class="form-label" data-en="Your Name" data-ar="اسمك">Your Name</label>
+              <input type="text" class="form-input" placeholder="John Doe" id="contactName" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-en="Email Address" data-ar="بريدك الإلكتروني">Email Address</label>
+              <input type="email" class="form-input" placeholder="john@example.com" id="contactEmail" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-en="Message" data-ar="رسالتك">Message</label>
+              <textarea class="form-textarea" placeholder="Tell me about your project..." id="contactMsg"
+                data-placeholder-ar="أخبرني عن مشروعك..."></textarea>
+            </div>
+            <button class="btn btn-accent" onclick="sendEmail()" style="width:100%;justify-content:center;">
+              <span data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span> →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Omar<span>.</span></div>
+        <p class="footer-copy" data-en="© 2025 Omar Soliman. Built with ❤️ in Ismailia."
+          data-ar="© 2025 عمر سليمان. بُني بـ ❤️ في الإسماعيلية.">© 2026 Omar Soliman.</p>
+        <div class="footer-links">
+          <a href="#about" data-en="About" data-ar="عني">About</a>
+          <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+          <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* ── THEME ── */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+    (function () {
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelector('.theme-toggle').textContent = saved === 'dark' ? '🌙' : '☀️';
+    })();
+
+    /* ── LANG ── */
+    let currentLang = 'en';
+    function setLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.setAttribute('lang', lang);
+      html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = lang === 'ar' ? (el.getAttribute('data-placeholder-ar') || el.getAttribute('data-ar') || el.placeholder) : el.getAttribute('data-en');
+        } else {
+          el.textContent = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.trim() === (lang === 'en' ? 'EN' : 'ع'));
+      });
+      localStorage.setItem('lang', lang);
+    }
+    (function () {
+      const saved = localStorage.getItem('lang') || 'en';
+      if (saved === 'ar') setLang('ar');
+    })();
+
+    /* ── FILTER ── */
+    function filterProjects(cat) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      const grid = document.getElementById('projectsGrid');
+      const landingSection = document.getElementById('landingSection');
+      if (cat === 'landing') {
+        grid.style.display = 'none';
+        landingSection.style.display = 'block';
+        return;
+      }
+      grid.style.display = 'grid';
+      landingSection.style.display = 'none';
+      document.querySelectorAll('.project-card').forEach(card => {
+        const show = cat === 'all' || card.dataset.category === cat;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    }
+
+    /* ── MOBILE NAV ── */
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── BACK TO TOP ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    /* ── CONTACT FORM ── */
+    function sendEmail() {
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      if (!name || !email || !msg) { alert(currentLang === 'ar' ? 'من فضلك املأ كل الحقول' : 'Please fill in all fields'); return; }
+      const subject = `Portfolio Inquiry from ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`;
+      window.location.href = `mailto:omarshaf3y99@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    /* ── STAGGER REVEAL ── */
+    document.querySelectorAll('.projects-grid .project-card').forEach((card, i) => {
+      card.style.transitionDelay = (i * 0.07) + 's';
+    });
+    document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+      card.style.transitionDelay = (i * 0.07) + 's';
+    });
+  </script>
+<script id="premium-overrides-script">(function(){var projects=document.getElementById('projects'),about=document.getElementById('about');if(projects&&about)about.parentNode.insertBefore(projects,about);document.querySelectorAll('.project-card img').forEach(function(img){img.loading='lazy';img.decoding='async';if(!img.alt)img.alt='Project preview'});var menu=document.getElementById('mobileNav'),trigger=document.querySelector('.hamburger');if(trigger){trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','mobileNav');trigger.addEventListener('click',function(){var open=menu.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open))})}window.filterProjects=function(cat){document.querySelectorAll('.filter-tab').forEach(function(tab){tab.classList.remove('active');if((tab.getAttribute('onclick')||'').indexOf("'"+cat+"'")>-1)tab.classList.add('active')});var grid=document.getElementById('projectsGrid'),landing=document.getElementById('landingSection');if(!grid)return;if(cat==='landing'){grid.style.display='none';if(landing)landing.style.display='block';return}grid.style.display='grid';if(landing)landing.style.display='none';document.querySelectorAll('.project-card').forEach(function(card){card.style.display=cat==='all'||card.dataset.category===cat?'flex':'none'})};document.querySelectorAll('.nav-links a,.mobile-nav a').forEach(function(link){link.addEventListener('click',function(){if(menu)menu.classList.remove('open');if(trigger)trigger.setAttribute('aria-expanded','false')})});document.documentElement.style.setProperty('scroll-padding-top','88px')})();</script></body>
+
+</html>
